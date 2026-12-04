@@ -104,10 +104,6 @@ const richTextBlocks: Block[] = [
 	},
 	{
 		fields: [],
-		labels: {
-			plural: 'Formulários de Publicidade Interior',
-			singular: 'Formulário de Publicidade Interior',
-		},
 		slug: 'advertising-contact-form',
 	},
 ];
