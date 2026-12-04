@@ -17,6 +17,7 @@ import { ThreeColumnsText } from '@/components/payload/ThreeColumnsText';
 import { TwoColumnsText } from '@/components/payload/TwoColumnsText';
 import { TwoColumnsTextImage } from '@/components/payload/TwoColumnsTextImage';
 import { Video } from '@/components/payload/video';
+import { PressContact } from '@/components/press/PressContact';
 import { getLexicalRoot } from '@/utils/getLexicalRoot';
 import { getResolvedRelationshipImageUrl } from '@/utils/getRelationshipImageUrl';
 
@@ -40,6 +41,7 @@ export function renderBlock(node: LexicalNode, key: number | undefined, renderNo
 				: [];
 			return items.length ? <Accordion key={key} items={items} /> : null;
 		}
+		case 'advertising-contact-form': return <PressContact key={key} form="advertising" />;
 		case 'card': return <Card key={key} borderColor={node.fields?.borderColor} cards={node.fields?.cards} primaryColor={node.fields?.primaryColor} textColor={node.fields?.textColor} titleColor={node.fields?.titleColor} />;
 		case 'gallery': return <Gallery key={key} fields={node.fields} />;
 		case 'link': {

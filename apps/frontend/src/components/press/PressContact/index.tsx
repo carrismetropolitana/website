@@ -16,7 +16,7 @@ const SectionHeader = () => {
 	);
 };
 
-export function PressContact() {
+export function PressContact({ form }: { form?: 'advertising' }) {
 	const t = useTranslations('press.Contact');
 
 	// Form state
@@ -164,7 +164,7 @@ export function PressContact() {
 
 		try {
 			const response = await fetch('/admin/public-api/contact', {
-				body: JSON.stringify(formData),
+				body: JSON.stringify({ ...formData, form }),
 				headers: {
 					'Content-Type': 'application/json',
 				},

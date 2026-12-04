@@ -99,6 +99,14 @@ const richTextBlocks: Block[] = [
 		...CardBlock,
 		admin: { group: 'Layout' },
 	},
+	{
+		fields: [],
+		labels: {
+			plural: 'Formulários de Publicidade Interior',
+			singular: 'Formulário de Publicidade Interior',
+		},
+		slug: 'advertising-contact-form',
+	},
 ];
 
 const mainLexicalEditorConfig = createLexicalConfig(richTextBlocks);
