@@ -4,6 +4,7 @@ import { getPublicVariable } from '@carrismetropolitana/website-shared-settings'
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
 import { importExportPlugin } from '@payloadcms/plugin-import-export';
+import { type ExportBeforeHook } from '@payloadcms/plugin-import-export/types';
 import { s3Storage } from '@payloadcms/storage-s3';
 import { type Block, buildConfig } from 'payload';
 import sharp from 'sharp';
@@ -105,12 +106,32 @@ const richTextBlocks: Block[] = [
 		admin: { group: 'Layout' },
 	},
 	{
+		// Renders the advertising contact form ("Publicidade Interior") in the frontend.
+		// It has no fields: the form is a fixed component (`PressContact` with `form="advertising"`).
 		fields: [],
 		slug: 'advertising-contact-form',
 	},
 ];
 
 const mainLexicalEditorConfig = createLexicalConfig(richTextBlocks);
+
+/* * */
+
+/**
+ * Prevent spreadsheet apps from running user-submitted values as formulas (CSV injection).
+ * Any text value that starts with `=`, `+`, `-`, `@`, tab or carriage return
+ * is prefixed with an apostrophe, so Excel and similar apps show it as plain text.
+ * @param args.data The rows of the current export batch
+ * @returns The same rows, with risky values escaped
+ */
+const escapeCsvFormulas: ExportBeforeHook = ({ data }) => {
+	return data.map(row => Object.fromEntries(
+		Object.entries(row).map(([key, value]) => {
+			const isFormula = typeof value === 'string' && /^[=+\-@\t\r]/.test(value);
+			return [key, isFormula ? `'${value}` : value];
+		}),
+	));
+};
 
 /* * */
 
@@ -182,6 +203,11 @@ export default buildConfig({
 	},
 
 	plugins: [
+		//
+		// CSV export of advertising requests, from the "..." menu of the collection list.
+		// - disableJobsQueue: export runs immediately; no jobs runner is configured
+		// - disableSave: the file is only downloaded, never stored on the server
+		// - import: false: requests are only created by the contact form
 		importExportPlugin({
 			collections: [
 				{
@@ -189,10 +215,7 @@ export default buildConfig({
 						disableJobsQueue: true,
 						disableSave: true,
 						format: 'csv',
-						hooks: {
-							// Neutralise spreadsheet formulas in user-submitted values (CSV injection)
-							before: ({ data }) => data.map(row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value]))),
-						},
+						hooks: { before: escapeCsvFormulas },
 					},
 					import: false,
 					slug: 'advertising-inquiries',

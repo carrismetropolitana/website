@@ -165,6 +165,11 @@ export async function POST(request: Request) {
 			);
 		}
 
+		//
+		// Identify which form sent the request. The same route serves the press
+		// contact form (default) and the advertising form (`form: 'advertising'`).
+		// The form type defines the email topic and who receives the notification.
+
 		const isAdvertising = requestBody.form === 'advertising';
 		const topic = isAdvertising ? 'Publicidade Interior' : 'Imprensa';
 		const recipient = isAdvertising ? 'comunicacao@carrismetropolitana.pt' : (process.env.PRESS_CONTACT_EMAIL || 'comunicacao@carrismetropolitana.pt');
@@ -206,7 +211,9 @@ export async function POST(request: Request) {
 
 		const payload = await getPayload({ config: payloadConfig });
 
-		// Store advertising inquiries before emailing, so they are kept even if sending fails
+		// Store advertising requests in the backoffice before sending any email,
+		// so the request is kept even if email delivery fails. Press requests are only emailed.
+
 		if (isAdvertising) {
 			await payload.create({
 				collection: 'advertising-inquiries',
