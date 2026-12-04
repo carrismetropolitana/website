@@ -165,6 +165,10 @@ export async function POST(request: Request) {
 			);
 		}
 
+		const isAdvertising = requestBody.form === 'advertising';
+		const topic = isAdvertising ? 'Publicidade Interior' : 'Imprensa';
+		const recipient = isAdvertising ? 'comunicacao@carrismetropolitana.pt' : (process.env.PRESS_CONTACT_EMAIL || 'comunicacao@carrismetropolitana.pt');
+
 		if (
 			exceedsMaxLength(name, MAX_FIELD_LENGTHS.name)
 			|| exceedsMaxLength(surname, MAX_FIELD_LENGTHS.surname)
@@ -326,7 +330,7 @@ Carris Metropolitana
 			<body>
 				<div class="container">
 					<div class="header">
-						<h1>Nova Mensagem de Contacto - Imprensa</h1>
+						<h1>Nova Mensagem de Contacto - ${topic}</h1>
 					</div>
 					<div class="content">
 						<div class="field">
@@ -357,7 +361,7 @@ Carris Metropolitana
 						</div>
 					</div>
 					<div class="footer">
-						<p>Esta mensagem foi enviada através do formulário de contacto de imprensa da Carris Metropolitana.</p>
+						<p>Esta mensagem foi enviada através do formulário de contacto de ${topic.toLowerCase()} da Carris Metropolitana.</p>
 						<p>Data: ${new Date().toLocaleString('pt-PT')}</p>
 					</div>
 				</div>
@@ -366,7 +370,7 @@ Carris Metropolitana
 		`;
 
 		const adminNotificationText = `
-Nova Mensagem de Contacto - Imprensa
+Nova Mensagem de Contacto - ${topic}
 
 Nome: ${name} ${surname}
 Email: ${safeEmail}
@@ -397,9 +401,9 @@ Data: ${new Date().toLocaleString('pt-PT')}
 		await payload.sendEmail({
 			from: process.env.EMAIL_FROM_ADDRESS || 'noreply@carrismetropolitana.pt',
 			html: adminNotificationHtml,
-			subject: `[Imprensa] ${safeSubject}`,
+			subject: `[${topic}] ${safeSubject}`,
 			text: adminNotificationText,
-			to: process.env.PRESS_CONTACT_EMAIL || 'comunicacao@carrismetropolitana.pt',
+			to: recipient,
 		});
 
 		//
