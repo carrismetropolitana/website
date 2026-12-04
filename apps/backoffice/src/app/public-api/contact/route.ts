@@ -206,6 +206,14 @@ export async function POST(request: Request) {
 
 		const payload = await getPayload({ config: payloadConfig });
 
+		// Store advertising inquiries before emailing, so they are kept even if sending fails
+		if (isAdvertising) {
+			await payload.create({
+				collection: 'advertising-inquiries',
+				data: { email, message, name, organization, phone, subject, surname },
+			});
+		}
+
 		//
 		// E. Prepare confirmation email for the user (matching the design)
 

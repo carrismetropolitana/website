@@ -3,6 +3,7 @@
 import { getPublicVariable } from '@carrismetropolitana/website-shared-settings';
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
+import { importExportPlugin } from '@payloadcms/plugin-import-export';
 import { s3Storage } from '@payloadcms/storage-s3';
 import { type Block, buildConfig } from 'payload';
 import sharp from 'sharp';
@@ -10,6 +11,7 @@ import sharp from 'sharp';
 /* * */
 
 import { createLexicalConfig, lexicalEditorConfig as nestedLexicalEditorConfig } from '@/configs/lexical-editor-config';
+import { AdvertisingInquiries } from '@/schemas/AdvertisingInquiries/collection';
 import { Authors } from '@/schemas/Authors/collection';
 import { Campaigns } from '@/schemas/Campaigns/collection';
 import { CaseStudies } from '@/schemas/CaseStudies/collection';
@@ -139,7 +141,7 @@ export default buildConfig({
 		user: 'users',
 	},
 
-	collections: [Campaigns, Articles, Authors, CaseStudies, CicmReactions, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports],
+	collections: [Campaigns, Articles, Authors, CaseStudies, CicmReactions, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports, AdvertisingInquiries],
 	csrf: [
 		getPublicVariable('server_url_backoffice').replace(/\/$/, ''),
 		`${getPublicVariable('server_url_backoffice').replace(/\/$/, '')}/admin`,
@@ -180,6 +182,23 @@ export default buildConfig({
 	},
 
 	plugins: [
+		importExportPlugin({
+			collections: [
+				{
+					export: {
+						disableJobsQueue: true,
+						disableSave: true,
+						format: 'csv',
+						hooks: {
+							// Neutralise spreadsheet formulas in user-submitted values (CSV injection)
+							before: ({ data }) => data.map(row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, typeof value === 'string' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value]))),
+						},
+					},
+					import: false,
+					slug: 'advertising-inquiries',
+				},
+			],
+		}),
 		s3Storage({
 			bucket: process.env.OCI_S3_NAMESPACE ?? 'placeholder', // Bucket should be the namespace in OCI Object Storage
 			collections: {
