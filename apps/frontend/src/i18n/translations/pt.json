@@ -1578,6 +1578,7 @@
 				"file": "Upload de Ficheiro",
 				"message": "Mensagem",
 				"name": "Nome",
+				"advertising_organization": "Empresa/Marca",
 				"organization": "Organização/Veículo de Imprensa",
 				"phone": "Telefone",
 				"placeholderFile": "Escolher Arquivos",
@@ -1586,6 +1587,7 @@
 				"subject": "Assunto",
 				"surname": "Apelido"
 			},
+			"advertising_section_heading": "Fale connosco sobre a sua campanha",
 			"section_heading": "Contacto",
 			"toast": {
 				"error_generic": "Por favor tente novamente mais tarde.",

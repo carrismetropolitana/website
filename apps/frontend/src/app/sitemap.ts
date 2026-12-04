@@ -50,6 +50,13 @@ export default async function Sitemap() {
 	return [
 
 		{
+			changeFrequency: 'monthly',
+			lastModified: new Date(),
+			priority: 0.8,
+			url: `${baseUrl}/publicidade-interior`,
+		},
+
+		{
 			changeFrequency: 'always',
 			lastModified: new Date(),
 			priority: 1,
