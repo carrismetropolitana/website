@@ -49,6 +49,16 @@ export default async function Sitemap() {
 
 	return [
 
+		// Advertising page ("Publicidade Interior"). It is a campaign page served at the
+		// root through the `/:slug` rewrite in next.config.ts, and is not in the menu,
+		// so it is listed here to be indexed by search engines.
+		{
+			changeFrequency: 'monthly',
+			lastModified: new Date(),
+			priority: 0.8,
+			url: `${baseUrl}/publicidade-interior`,
+		},
+
 		{
 			changeFrequency: 'always',
 			lastModified: new Date(),

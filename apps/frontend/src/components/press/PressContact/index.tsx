@@ -7,17 +7,17 @@ import { useState } from 'react';
 
 import styles from './styles.module.css';
 
-const SectionHeader = () => {
-	const t = useTranslations('press.Contact');
+const SectionHeader = ({ title }: { title: string }) => {
 	return (
 		<div className={styles.pressLabelSectionHeader}>
-			<h1>{t('section_heading')}</h1>
+			<h1>{title}</h1>
 		</div>
 	);
 };
 
-export function PressContact() {
+export function PressContact({ form }: { form?: 'advertising' }) {
 	const t = useTranslations('press.Contact');
+	const isAdvertising = form === 'advertising';
 
 	// Form state
 	const [formData, setFormData] = useState({
@@ -164,7 +164,7 @@ export function PressContact() {
 
 		try {
 			const response = await fetch('/admin/public-api/contact', {
-				body: JSON.stringify(formData),
+				body: JSON.stringify({ ...formData, form }),
 				headers: {
 					'Content-Type': 'application/json',
 				},
@@ -217,8 +217,8 @@ export function PressContact() {
 	};
 
 	return (
-		<section className={styles.container} id="press-contact-form">
-			<SectionHeader />
+		<section className={styles.container} id={isAdvertising ? 'advertising-contact-form' : 'press-contact-form'}>
+			<SectionHeader title={t(isAdvertising ? 'advertising_section_heading' : 'section_heading')} />
 
 			<form className={styles.formContainer} onSubmit={handleSubmit}>
 				<div className={styles.formRow}>
@@ -277,7 +277,7 @@ export function PressContact() {
 						className={styles.formInput}
 						disabled={isSubmitting}
 						error={errors.organization}
-						label={t('form.organization')}
+						label={t(isAdvertising ? 'form.advertising_organization' : 'form.organization')}
 						onBlur={handleBlur('organization')}
 						onChange={handleInputChange('organization')}
 						size="md"

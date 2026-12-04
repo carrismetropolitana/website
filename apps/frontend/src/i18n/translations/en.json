@@ -1577,6 +1577,7 @@
 				"file": "Upload File",
 				"message": "Message",
 				"name": "Name",
+				"advertising_organization": "Company/Brand",
 				"organization": "Organization/Press Vehicle",
 				"phone": "Phone",
 				"placeholderFile": "Choose Files",
@@ -1585,6 +1586,7 @@
 				"subject": "Subject",
 				"surname": "Surname"
 			},
+			"advertising_section_heading": "Talk to us about your campaign",
 			"section_heading": "Contact",
 			"toast": {
 				"error_generic": "Please try again later.",

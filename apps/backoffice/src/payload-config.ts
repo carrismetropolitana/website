@@ -3,6 +3,8 @@
 import { getPublicVariable } from '@carrismetropolitana/website-shared-settings';
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
+import { importExportPlugin } from '@payloadcms/plugin-import-export';
+import { type ExportBeforeHook } from '@payloadcms/plugin-import-export/types';
 import { s3Storage } from '@payloadcms/storage-s3';
 import { type Block, buildConfig } from 'payload';
 import sharp from 'sharp';
@@ -10,6 +12,7 @@ import sharp from 'sharp';
 /* * */
 
 import { createLexicalConfig, lexicalEditorConfig as nestedLexicalEditorConfig } from '@/configs/lexical-editor-config';
+import { AdvertisingInquiries } from '@/schemas/AdvertisingInquiries/collection';
 import { Authors } from '@/schemas/Authors/collection';
 import { Campaigns } from '@/schemas/Campaigns/collection';
 import { CaseStudies } from '@/schemas/CaseStudies/collection';
@@ -102,9 +105,33 @@ const richTextBlocks: Block[] = [
 		...CardBlock,
 		admin: { group: 'Layout' },
 	},
+	{
+		// Renders the advertising contact form ("Publicidade Interior") in the frontend.
+		// It has no fields: the form is a fixed component (`PressContact` with `form="advertising"`).
+		fields: [],
+		slug: 'advertising-contact-form',
+	},
 ];
 
 const mainLexicalEditorConfig = createLexicalConfig(richTextBlocks);
+
+/* * */
+
+/**
+ * Prevent spreadsheet apps from running user-submitted values as formulas (CSV injection).
+ * Any text value that starts with `=`, `+`, `-`, `@`, tab or carriage return
+ * is prefixed with an apostrophe, so Excel and similar apps show it as plain text.
+ * @param args.data The rows of the current export batch
+ * @returns The same rows, with risky values escaped
+ */
+const escapeCsvFormulas: ExportBeforeHook = ({ data }) => {
+	return data.map(row => Object.fromEntries(
+		Object.entries(row).map(([key, value]) => {
+			const isFormula = typeof value === 'string' && /^[=+\-@\t\r]/.test(value);
+			return [key, isFormula ? `'${value}` : value];
+		}),
+	));
+};
 
 /* * */
 
@@ -135,7 +162,7 @@ export default buildConfig({
 		user: 'users',
 	},
 
-	collections: [Campaigns, Articles, Authors, CaseStudies, CicmReactions, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports],
+	collections: [Campaigns, Articles, Authors, CaseStudies, CicmReactions, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports, AdvertisingInquiries],
 	csrf: [
 		getPublicVariable('server_url_backoffice').replace(/\/$/, ''),
 		`${getPublicVariable('server_url_backoffice').replace(/\/$/, '')}/admin`,
@@ -176,6 +203,25 @@ export default buildConfig({
 	},
 
 	plugins: [
+		//
+		// CSV export of advertising requests, from the "..." menu of the collection list.
+		// - disableJobsQueue: export runs immediately; no jobs runner is configured
+		// - disableSave: the file is only downloaded, never stored on the server
+		// - import: false: requests are only created by the contact form
+		importExportPlugin({
+			collections: [
+				{
+					export: {
+						disableJobsQueue: true,
+						disableSave: true,
+						format: 'csv',
+						hooks: { before: escapeCsvFormulas },
+					},
+					import: false,
+					slug: 'advertising-inquiries',
+				},
+			],
+		}),
 		s3Storage({
 			bucket: process.env.OCI_S3_NAMESPACE ?? 'placeholder', // Bucket should be the namespace in OCI Object Storage
 			collections: {
