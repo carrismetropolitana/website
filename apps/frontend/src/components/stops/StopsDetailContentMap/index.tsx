@@ -61,6 +61,11 @@ export function StopsDetailContentMap() {
 	//
 	// B. Transform Data
 
+	const stop = stopsDetailContext.data.stop;
+	const googleMapsUrl = stop && Number.isFinite(stop.latitude) && Number.isFinite(stop.longitude)
+		? `https://www.google.com/maps?q=${stop.latitude},${stop.longitude}`
+		: null;
+
 	useEffect(() => {
 		if (!stopsDetailContext.data.stop || !stopsMap) return;
 		const coordinates = [stopsDetailContext.data.stop.longitude, stopsDetailContext.data.stop.latitude];
@@ -101,6 +106,7 @@ export function StopsDetailContentMap() {
 
 	return (
 		<MapView
+			googleMapsUrl={googleMapsUrl}
 			id="stopsMap"
 			interactiveLayerIds={[MapViewStyleStopsInteractiveLayerId]}
 			onClick={handleLayerClick}

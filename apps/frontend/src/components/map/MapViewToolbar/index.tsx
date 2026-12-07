@@ -17,6 +17,7 @@ import styles from './styles.module.css';
 interface Props {
 	autoZoom?: boolean
 	className?: string
+	googleMapsUrl?: null | string
 	onCenterMap?: () => void
 	showCenterButton?: boolean
 	toolbarExtras?: React.ReactNode
@@ -24,7 +25,7 @@ interface Props {
 
 /* * */
 
-export function MapViewToolbar({ autoZoom, className, onCenterMap, showCenterButton = false, toolbarExtras }: Props) {
+export function MapViewToolbar({ autoZoom, className, googleMapsUrl, onCenterMap, showCenterButton = false, toolbarExtras }: Props) {
 	//
 
 	//
@@ -44,13 +45,19 @@ export function MapViewToolbar({ autoZoom, className, onCenterMap, showCenterBut
 	// B. Handle actions
 
 	const handleOpenInGoogle = () => {
-		const map = mapOptionsContext.data.map;
+		if (googleMapsUrl === null) return;
+
+		let url = googleMapsUrl;
+		if (url === undefined) {
+			const map = mapOptionsContext.data.map;
+			if (!map) return;
+			const center = map.getCenter();
+			url = `https://www.google.com/maps?q=${center.lat},${center.lng}&z=${map.getZoom() + 2}`;
+		}
+		window.open(url, '_blank');
+
 		const clickedFrom: string = window.location.pathname;
 		let clickSource: string;
-		if (!map) return;
-
-		const center = map.getCenter();
-		window.open(`https://www.google.com/maps?q=${center.lat},${center.lng}&z=${map.getZoom() + 2}`, '_blank');
 
 		if (clickedFrom.includes('lines')) {
 			clickSource = 'Line_Details_Page';
@@ -86,7 +93,7 @@ export function MapViewToolbar({ autoZoom, className, onCenterMap, showCenterBut
 						</TextPopover>
 					</button>
 				)}
-				<button className={styles.button} onClick={handleOpenInGoogle}>
+				<button className={styles.button} disabled={googleMapsUrl === null} onClick={handleOpenInGoogle}>
 					<TextPopover text={t('open_google_maps')} textSize="md">
 						<IconMapShare />
 					</TextPopover>
