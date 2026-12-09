@@ -207,7 +207,7 @@ export default buildConfig({
 		// CSV export of advertising requests, from the "..." menu of the collection list.
 		// - disableJobsQueue: export runs immediately; no jobs runner is configured
 		// - disableSave: the file is only downloaded, never stored on the server
-		// - import: false: requests are only created by the contact form
+		// - import: false: CSV import is disabled
 		importExportPlugin({
 			collections: [
 				{
