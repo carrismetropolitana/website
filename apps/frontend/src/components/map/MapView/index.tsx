@@ -45,6 +45,7 @@ interface MapViewProps {
 	children: React.ReactNode
 	fullscreen?: boolean
 	geolocate?: boolean
+	googleMapsUrl?: null | string
 	id?: string
 	interactiveLayerIds?: string[]
 	mapObject?: MapRef
@@ -70,7 +71,7 @@ interface MapViewProps {
 
 /* * */
 
-export function MapView({ autoZoom, children, fullscreen = true, geolocate = true, id, interactiveLayerIds = [], mapStyle, navigation = true, onCenterMap, onClick, onDrag, onMouseEnter, onMouseLeave, onMouseOut, onMouseOver, onMoveEnd, onMoveStart, onZoom, scale = false, scrollZoom = true, showCenterButton = false, toolbarExtras }: MapViewProps) {
+export function MapView({ autoZoom, children, fullscreen = true, geolocate = true, googleMapsUrl, id, interactiveLayerIds = [], mapStyle, navigation = true, onCenterMap, onClick, onDrag, onMouseEnter, onMouseLeave, onMouseOut, onMouseOver, onMoveEnd, onMoveStart, onZoom, scale = false, scrollZoom = true, showCenterButton = false, toolbarExtras }: MapViewProps) {
 	//
 
 	//
@@ -132,6 +133,7 @@ export function MapView({ autoZoom, children, fullscreen = true, geolocate = tru
 			<MapViewToolbar
 				autoZoom={autoZoom}
 				className={styles.toolbar}
+				googleMapsUrl={googleMapsUrl}
 				onCenterMap={onCenterMap}
 				showCenterButton={showCenterButton}
 				toolbarExtras={toolbarExtras}
