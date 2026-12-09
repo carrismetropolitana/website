@@ -5,10 +5,9 @@ import { type CollectionConfig } from 'payload';
 /* * */
 
 /**
- * Requests submitted through the "Publicidade Interior" contact form.
- * Documents are created by the public contact route (`/public-api/contact`)
- * when the request is sent with `form: 'advertising'`, before any email is sent,
- * so that no request is lost if email delivery fails.
+ * Requests created in the backoffice or submitted through the "Publicidade Interior" contact form.
+ * The public contact route (`/public-api/contact`) saves advertising requests
+ * before sending email, so the request is kept if email delivery fails.
  * The list can be exported to CSV from the admin panel (see `importExportPlugin`
  * in `payload-config.ts`).
  */
@@ -16,12 +15,10 @@ export const AdvertisingInquiries: CollectionConfig = {
 
 	//
 	// A. Access control
-	// Only authenticated backoffice users can read, edit or delete requests.
-	// Public creation is blocked here: the contact route uses the Local API,
-	// which bypasses access control, so it is the only way to create documents.
+	// The public contact route saves requests through the Payload Local API.
 
 	access: {
-		create: () => false,
+		create: ({ req: { user } }) => Boolean(user),
 		delete: ({ req: { user } }) => Boolean(user),
 		read: ({ req: { user } }) => Boolean(user),
 		update: ({ req: { user } }) => Boolean(user),
@@ -33,7 +30,7 @@ export const AdvertisingInquiries: CollectionConfig = {
 
 	admin: {
 		defaultColumns: ['createdAt', 'name', 'surname', 'organization', 'email', 'subject'],
-		description: 'Pedidos recebidos pelo formulário de Publicidade Interior. Use o menu "..." para exportar para CSV.',
+		description: 'Pedidos de Publicidade Interior. Use o menu "..." para exportar para CSV.',
 		useAsTitle: 'subject',
 	},
 
