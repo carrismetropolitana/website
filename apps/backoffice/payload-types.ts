@@ -921,7 +921,6 @@ export interface FormRecipient {
  */
 export interface FormSubmission {
   id: string;
-  submissionKey: string;
   form: string | Form;
   campaign: string | Campaign;
   emailStatus: 'pending' | 'sent' | 'failed';
@@ -1594,7 +1593,6 @@ export interface FormRecipientsSelect<T extends boolean = true> {
  * via the `definition` "form-submissions_select".
  */
 export interface FormSubmissionsSelect<T extends boolean = true> {
-  submissionKey?: T;
   form?: T;
   campaign?: T;
   emailStatus?: T;

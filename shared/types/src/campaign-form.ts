@@ -51,11 +51,6 @@ export interface CampaignFormDefinition {
 	fields: CampaignFormField[]
 
 	/**
-	 * Changes whenever the form is updated. Sent back with the answers.
-	 */
-	revision: string
-
-	/**
 	 * The title of the form.
 	 */
 	title: string

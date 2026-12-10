@@ -42,8 +42,6 @@ export function getCampaignFormDefinition(form: Form): CampaignFormDefinition {
 				type: field.type,
 			}];
 		}),
-		// Used to reject answers to an outdated version of the form
-		revision: form.updatedAt,
 		title: form.title || 'Formulário',
 	};
 }

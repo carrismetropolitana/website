@@ -142,13 +142,6 @@ const campaignsCollection: CollectionConfig = {
 	fields: withRichTextEditor(Campaigns.fields, campaignLexicalEditorConfig),
 };
 
-// The local Next.js server can run with the staging environment variables,
-// so the local origins must be trusted explicitly during development.
-const localBackofficePort = process.env.PORT ?? new URL(getPublicVariable('server_url_backoffice', 'development')).port;
-const localBackofficeOrigins = process.env.NODE_ENV === 'development'
-	? ['localhost', '127.0.0.1', '[::1]'].map(host => `http://${host}:${localBackofficePort}`)
-	: [];
-
 /* * */
 
 export default buildConfig({
@@ -162,18 +155,13 @@ export default buildConfig({
 		},
 		livePreview: {
 			collections: ['news', 'campaigns'],
-			url: ({ collectionConfig, data, req }) => {
+			url: ({ collectionConfig, data }) => {
 				if (!data?.id) return undefined;
-				const isCampaign = collectionConfig?.slug === 'campaigns';
-				// In development, preview campaigns on the local frontend
-				const isLocalCampaignPreview = isCampaign && process.env.NODE_ENV === 'development';
-				const frontend = new URL(getPublicVariable('server_url_frontend', isLocalCampaignPreview ? 'development' : undefined));
-				if (isLocalCampaignPreview) {
-					// Use the same loopback host as the backoffice, so the session cookie is sent
-					const hostname = req.headers.get('host')?.replace(/:\d+$/, '');
-					if (hostname === '127.0.0.1' || hostname === '[::1]') frontend.hostname = hostname;
-				}
-				return `${frontend.origin}/${isCampaign ? 'campaigns' : 'news'}/preview?id=${data.id}`;
+				const base = getPublicVariable('server_url_frontend');
+				const slug = collectionConfig?.slug as unknown as string | undefined;
+				return slug === 'campaigns'
+					? `${base}/campaigns/preview?id=${data.id}`
+					: `${base}/news/preview?id=${data.id}`;
 			},
 		},
 		meta: {
@@ -189,7 +177,6 @@ export default buildConfig({
 		`${getPublicVariable('server_url_backoffice').replace(/\/$/, '')}/admin`,
 		// The campaign preview loads draft forms with the admin session cookie
 		getPublicVariable('server_url_frontend').replace(/\/$/, ''),
-		...localBackofficeOrigins,
 	],
 
 	db: mongooseAdapter({ url: process.env.WEBSITEDB_URI ?? 'mongodb://placeholder:placeholder@placeholder:12345/placeholder' }),

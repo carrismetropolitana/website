@@ -6,7 +6,7 @@ import type { SubmitEvent } from 'react';
 
 import { getPublicVariable } from '@carrismetropolitana/website-shared-settings';
 import { Alert, Button, Checkbox, NativeSelect, Stack, Text, Textarea, TextInput, Title } from '@mantine/core';
-import { createContext, useContext, useRef, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import useSWR from 'swr';
 
 /* * */
@@ -62,11 +62,7 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 	const context = useContext(CampaignFormContext);
 	const preview = context?.preview ?? false;
 
-	// The local preview goes through the frontend proxy (see next.config.ts)
-	const base = preview && process.env.NODE_ENV === 'development'
-		? '/campaigns/preview'
-		: `${getPublicVariable('server_url_backoffice')}/admin/public-api/campaigns`;
-	const endpoint = context?.campaignId ? `${base}/${encodeURIComponent(context.campaignId)}/forms/${encodeURIComponent(formId)}` : null;
+	const endpoint = context?.campaignId ? `${getPublicVariable('server_url_backoffice')}/admin/public-api/campaigns/${encodeURIComponent(context.campaignId)}/forms/${encodeURIComponent(formId)}` : null;
 
 	//
 	// B. Fetch data
@@ -89,9 +85,6 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 	const [result, setResult] = useState<CampaignFormResult>({});
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	// Last submission ID and content, reused on retries
-	const lastAttempt = useRef<null | { id: string, payload: string }>(null);
-
 	//
 	// D. Handle actions
 
@@ -102,17 +95,13 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 
 		const inputs = new FormData(event.currentTarget);
 		const values = Object.fromEntries(form.fields.map(field => [field.id, field.type === 'checkbox' ? inputs.has(field.id) : inputs.get(field.id)]));
-		const payload = JSON.stringify({ revision: form.revision, values });
-
-		// Keep the same ID while the answers do not change, so retries are not stored twice
-		if (lastAttempt.current?.payload !== payload) lastAttempt.current = { id: crypto.randomUUID(), payload };
 
 		setIsSubmitting(true);
 		setResult({});
 
 		try {
 			const response = await fetch(endpoint, {
-				body: JSON.stringify({ revision: form.revision, submissionId: lastAttempt.current.id, values }),
+				body: JSON.stringify({ values }),
 				credentials: 'omit',
 				headers: { 'Content-Type': 'application/json' },
 				method: 'POST',
@@ -120,7 +109,7 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 
 			setResult(await response.json() as CampaignFormResult);
 
-			// The form was changed, closed or removed: reload its definition
+			// The form was closed or removed: reload its definition
 			if (response.status === 409 || response.status === 404) await mutate();
 		}
 		catch {

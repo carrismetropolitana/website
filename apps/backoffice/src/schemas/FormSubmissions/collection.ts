@@ -26,14 +26,6 @@ export const FormSubmissions: CollectionConfig = {
 	defaultSort: '-createdAt',
 
 	fields: [
-		// Unique per campaign, form and attempt, so retries are not stored twice
-		{
-			hidden: true,
-			name: 'submissionKey',
-			required: true,
-			type: 'text',
-			unique: true,
-		},
 		{
 			index: true,
 			label: 'Formulário',
