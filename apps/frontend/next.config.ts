@@ -292,6 +292,7 @@ const nextConfig: NextConfig = {
 	},
 	async rewrites() {
 		return [
+			// Local preview: proxy form requests to the local backoffice on the same origin
 			...(process.env.NODE_ENV === 'development' ? [{
 				destination: `${getPublicVariable('server_url_backoffice', 'development')}/admin/public-api/campaigns/:campaignId/forms/:formId`,
 				source: '/campaigns/preview/:campaignId/forms/:formId',

@@ -31,6 +31,7 @@ export function CampaignDetailContent({ data, preview = false }: CampaignDetailC
 		return <Skeleton height={100} />;
 	}
 
+	// Forms inside the body need to know their campaign and if this is a preview
 	const body = (
 		<CampaignFormContext.Provider value={{ campaignId: data.id, preview }}>
 			<div key={data.slug ?? data.id} style={{ width: '100%' }}>{renderLexicalNode(getLexicalRoot(data.body))}</div>

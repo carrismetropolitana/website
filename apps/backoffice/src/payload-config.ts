@@ -105,19 +105,27 @@ const richTextBlocks: Block[] = [
 ];
 
 const mainLexicalEditorConfig = createLexicalConfig(richTextBlocks);
+
+/**
+ * Form block, available only in the campaign editor.
+ * With maxDepth 0 the form is not populated: campaigns only carry its ID.
+ */
+
 const campaignFormBlock: Block = {
 	admin: { group: 'Formulários' },
 	fields: [{ label: 'Formulário', maxDepth: 0, name: 'form', relationTo: 'forms', required: true, type: 'relationship' }],
 	labels: { plural: 'Formulários', singular: 'Formulário' },
 	slug: 'campaign-form',
 };
+// Also offer the form block inside accordions, sections, surfaces and columns
 const nestedCampaignEditor = createNestedLexicalEditorConfig([campaignFormBlock]);
 const campaignLexicalEditorConfig = createLexicalConfig([
 	...richTextBlocks.map(block => ({ ...block, fields: withRichTextEditor(block.fields, nestedCampaignEditor) })),
 	campaignFormBlock,
 ]);
 
-// The local Next.js server can run with the staging environment variables.
+// The local Next.js server can run with the staging environment variables,
+// so the local origins must be trusted explicitly during development.
 const localBackofficePort = process.env.PORT ?? new URL(getPublicVariable('server_url_backoffice', 'development')).port;
 const localBackofficeOrigins = process.env.NODE_ENV === 'development'
 	? ['localhost', '127.0.0.1', '[::1]'].map(host => `http://${host}:${localBackofficePort}`)
@@ -139,9 +147,11 @@ export default buildConfig({
 			url: ({ collectionConfig, data, req }) => {
 				if (!data?.id) return undefined;
 				const isCampaign = collectionConfig?.slug === 'campaigns';
+				// In development, preview campaigns on the local frontend
 				const isLocalCampaignPreview = isCampaign && process.env.NODE_ENV === 'development';
 				const frontend = new URL(getPublicVariable('server_url_frontend', isLocalCampaignPreview ? 'development' : undefined));
 				if (isLocalCampaignPreview) {
+					// Use the same loopback host as the backoffice, so the session cookie is sent
 					const hostname = req.headers.get('host')?.replace(/:\d+$/, '');
 					if (hostname === '127.0.0.1' || hostname === '[::1]') frontend.hostname = hostname;
 				}
@@ -159,6 +169,7 @@ export default buildConfig({
 	csrf: [
 		getPublicVariable('server_url_backoffice').replace(/\/$/, ''),
 		`${getPublicVariable('server_url_backoffice').replace(/\/$/, '')}/admin`,
+		// The campaign preview loads draft forms with the admin session cookie
 		getPublicVariable('server_url_frontend').replace(/\/$/, ''),
 		...localBackofficeOrigins,
 	],

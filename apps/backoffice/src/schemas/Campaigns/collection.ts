@@ -11,6 +11,10 @@ import { slugify } from '@/utils/slugify';
 
 /* * */
 
+/**
+ * Campaigns collection.
+ * The body editor is injected, so only campaigns offer the form block.
+ */
 export const createCampaigns = (editor: RichTextField['editor']): CollectionConfig => ({
 	access: {
 		create: ({ req: { user } }) => Boolean(user),

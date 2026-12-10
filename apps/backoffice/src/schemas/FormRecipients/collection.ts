@@ -6,6 +6,10 @@ import { isAdmin } from '@/access/roles';
 
 /* * */
 
+/**
+ * Email addresses authorized to receive form notifications.
+ * Only admins can manage the list; editors can only pick from it.
+ */
 export const FormRecipients: CollectionConfig = {
 	access: {
 		create: ({ req }) => isAdmin(req.user),

@@ -4,9 +4,13 @@ import type { CollectionConfig } from 'payload';
 
 /* * */
 
+/**
+ * Forms that editors build and insert into campaigns.
+ */
 export const Forms: CollectionConfig = {
 	access: {
 		create: ({ req }) => Boolean(req.user),
+		// Submissions reference their form, so forms are closed instead of deleted
 		delete: () => false,
 		read: ({ req }) => Boolean(req.user),
 		update: ({ req }) => Boolean(req.user),

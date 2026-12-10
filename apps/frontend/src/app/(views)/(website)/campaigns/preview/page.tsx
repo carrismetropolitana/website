@@ -22,6 +22,7 @@ export default async function PreviewPage({ searchParams }: { searchParams: Prom
 		);
 	}
 
+	// In development, read the draft from the local backoffice
 	const backoffice = getPublicVariable('server_url_backoffice', process.env.NODE_ENV === 'development' ? 'development' : undefined);
 	const payloadUrl = `${backoffice}/admin/public-api/campaigns/${campaignId}?depth=2&draft=true`;
 

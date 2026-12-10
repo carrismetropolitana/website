@@ -248,8 +248,12 @@ const SAFE_NESTED_BLOCKS: Block[] = [
 	},
 ];
 
+// Layout blocks with their own rich text columns
 const COLUMN_LAYOUT_SLUGS = ['three-columns-text', 'two-columns-text', 'two-columns-text-image'];
 
+/**
+ * Replace the editor of every rich text field, including nested ones.
+ */
 export function withRichTextEditor(fields: Field[], editor: RichTextField['editor']): Field[] {
 	return fields.map((field) => {
 		if (field.type === 'richText') return { ...field, editor };
@@ -258,18 +262,33 @@ export function withRichTextEditor(fields: Field[], editor: RichTextField['edito
 	});
 }
 
+/**
+ * Create the editor used inside blocks, with optional extra blocks available at every level.
+ */
 export function createNestedLexicalEditorConfig(additionalBlocks: readonly Block[] = []) {
+	//
+
+	//
+	// A. Setup the editor factory
+
 	const createEditor = (blocks: Block[]) => lexicalEditor({
 		features: ({ defaultFeatures }) => ([
 			...createLexicalFeaturesNoBlocks()({ defaultFeatures }),
 			BlocksFeature({ blocks: [...blocks, ...additionalBlocks] }),
 		]),
 	});
+
+	//
+	// B. Columns cannot hold other column layouts, to avoid endless recursion
+
 	const columnEditor = createEditor(SAFE_NESTED_BLOCKS.filter(block => !COLUMN_LAYOUT_SLUGS.includes(block.slug)));
 	const safeBlocks = SAFE_NESTED_BLOCKS.map(block => COLUMN_LAYOUT_SLUGS.includes(block.slug)
 		? { ...block, fields: withRichTextEditor(block.fields, columnEditor) }
 		: block);
 	const safeEditor = createEditor(safeBlocks);
+
+	//
+	// C. Add the blocks that can hold other blocks
 
 	return createEditor([
 		...safeBlocks,
@@ -313,6 +332,8 @@ export function createNestedLexicalEditorConfig(additionalBlocks: readonly Block
 			slug: 'surface',
 		},
 	]);
+
+	//
 }
 
 export function createLexicalConfig(blocks: readonly Block[]) {

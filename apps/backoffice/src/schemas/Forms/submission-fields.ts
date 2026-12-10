@@ -5,6 +5,10 @@ import type { CampaignFormDefinition, CampaignFormField } from '@carrismetropoli
 
 /* * */
 
+/**
+ * Maximum number of characters accepted for each field type.
+ * Checkboxes have no text value.
+ */
 const MAX_LENGTHS: Record<CampaignFormField['type'], number> = {
 	checkbox: 0,
 	email: 254,
@@ -15,6 +19,10 @@ const MAX_LENGTHS: Record<CampaignFormField['type'], number> = {
 	textarea: 5000,
 };
 
+/**
+ * Build the public version of a form, the only data sent to the frontend.
+ * The recipient and the confirmation message stay on the server.
+ */
 export function getCampaignFormDefinition(form: Form): CampaignFormDefinition {
 	return {
 		closed: Boolean(form.closed),
@@ -25,16 +33,21 @@ export function getCampaignFormDefinition(form: Form): CampaignFormDefinition {
 				id: field.id,
 				label: field.label,
 				maxLength: MAX_LENGTHS[field.type],
+				// Trim options and remove empty or repeated ones
 				options: field.type === 'select' ? [...new Set(field.options?.map(option => option.label?.trim()).filter(Boolean))] : [],
 				required: Boolean(field.required),
 				type: field.type,
 			}];
 		}),
+		// Used to reject answers to an outdated version of the form
 		revision: form.updatedAt,
 		title: form.title || 'Formulário',
 	};
 }
 
+/**
+ * Check a non-empty text value against the rules of its field type.
+ */
 function isValidValue(field: CampaignFormField, value: string): boolean {
 	if (value.length > field.maxLength) return false;
 	switch (field.type) {
@@ -46,6 +59,11 @@ function isValidValue(field: CampaignFormField, value: string): boolean {
 	}
 }
 
+/**
+ * Validate the submitted values on the server.
+ * Answers are built from the form fields, so unknown keys sent by the client are ignored.
+ * Each answer keeps the field label, to stay readable after the form changes.
+ */
 export function validateCampaignFormAnswers(fields: CampaignFormField[], values: Record<string, unknown>) {
 	const fieldErrors: Record<string, string> = {};
 	const answers = fields.map((field) => {

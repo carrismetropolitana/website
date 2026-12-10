@@ -42,6 +42,7 @@ export function renderBlock(node: LexicalNode, key: number | undefined, renderNo
 			return items.length ? <Accordion key={key} items={items} /> : null;
 		}
 		case 'campaign-form': {
+			// The relationship can be an ID or a populated object
 			const form = node.fields?.form;
 			const formId = typeof form === 'string' ? form : form?.id;
 			return formId ? <CampaignForm key={`${key}-${formId}`} formId={formId} /> : null;

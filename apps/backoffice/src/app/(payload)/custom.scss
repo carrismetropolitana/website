@@ -1175,6 +1175,7 @@ textarea:focus,
 	overflow: hidden;
 }
 
+/* Keep open select menus from being clipped inside the form editors */
 .form-fields .collapsible:has(.rs__menu),
 .LexicalEditorTheme__block-campaign-form .collapsible:has(.rs__menu),
 :is(.collapsible, .document-fields__main, .editor-container):has(.LexicalEditorTheme__block-campaign-form .rs__menu) {
