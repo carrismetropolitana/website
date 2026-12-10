@@ -89,9 +89,6 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 	const [result, setResult] = useState<CampaignFormResult>({});
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
-	// A ref blocks double submits before the state updates
-	const submitting = useRef(false);
-
 	// Last submission ID and content, reused on retries
 	const lastAttempt = useRef<null | { id: string, payload: string }>(null);
 
@@ -101,7 +98,7 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 	const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
 
-		if (preview || !endpoint || !form || form.closed || submitting.current || result.message) return;
+		if (preview || !endpoint || !form || form.closed || isSubmitting || result.message) return;
 
 		const inputs = new FormData(event.currentTarget);
 		const values = Object.fromEntries(form.fields.map(field => [field.id, field.type === 'checkbox' ? inputs.has(field.id) : inputs.get(field.id)]));
@@ -110,7 +107,6 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 		// Keep the same ID while the answers do not change, so retries are not stored twice
 		if (lastAttempt.current?.payload !== payload) lastAttempt.current = { id: crypto.randomUUID(), payload };
 
-		submitting.current = true;
 		setIsSubmitting(true);
 		setResult({});
 
@@ -131,7 +127,6 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 			setResult({ error: SUBMISSION_ERROR });
 		}
 		finally {
-			submitting.current = false;
 			setIsSubmitting(false);
 		}
 	};

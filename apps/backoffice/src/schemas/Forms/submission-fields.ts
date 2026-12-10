@@ -56,7 +56,7 @@ function isValidValue(field: CampaignFormField, value: string): boolean {
 
 	switch (field.type) {
 		case 'email': return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-		case 'number': return /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) && Number.isFinite(Number(value));
+		case 'number': return Number.isFinite(Number(value));
 		case 'select': return field.options.includes(value);
 		case 'tel': return /^\+?[\d ().-]+$/.test(value) && value.replace(/\D/g, '').length >= 3;
 		default: return true;
