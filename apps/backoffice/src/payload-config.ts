@@ -4,13 +4,13 @@ import { getPublicVariable } from '@carrismetropolitana/website-shared-settings'
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
 import { s3Storage } from '@payloadcms/storage-s3';
-import { type Block, buildConfig } from 'payload';
+import { type Block, buildConfig, type CollectionConfig } from 'payload';
 import sharp from 'sharp';
 
 /* * */
 
 import { createLexicalConfig, createNestedLexicalEditorConfig, lexicalEditorConfig as nestedLexicalEditorConfig, withRichTextEditor } from '@/configs/lexical-editor-config';
-import { createCampaigns } from '@/schemas/Campaigns/collection';
+import { Campaigns } from '@/schemas/Campaigns/collection';
 import { CaseStudies } from '@/schemas/CaseStudies/collection';
 import { ContentTypes } from '@/schemas/ContentTypes/collection';
 import { FormRecipients } from '@/schemas/FormRecipients/collection';
@@ -110,19 +110,37 @@ const mainLexicalEditorConfig = createLexicalConfig(richTextBlocks);
  * Form block, available only in the campaign editor.
  * With maxDepth 0 the form is not populated: campaigns only carry its ID.
  */
-
 const campaignFormBlock: Block = {
 	admin: { group: 'Formulários' },
-	fields: [{ label: 'Formulário', maxDepth: 0, name: 'form', relationTo: 'forms', required: true, type: 'relationship' }],
-	labels: { plural: 'Formulários', singular: 'Formulário' },
+	fields: [
+		{
+			label: 'Formulário',
+			maxDepth: 0,
+			name: 'form',
+			relationTo: 'forms',
+			required: true,
+			type: 'relationship',
+		},
+	],
+	labels: {
+		plural: 'Formulários',
+		singular: 'Formulário',
+	},
 	slug: 'campaign-form',
 };
+
 // Also offer the form block inside accordions, sections, surfaces and columns
 const nestedCampaignEditor = createNestedLexicalEditorConfig([campaignFormBlock]);
 const campaignLexicalEditorConfig = createLexicalConfig([
 	...richTextBlocks.map(block => ({ ...block, fields: withRichTextEditor(block.fields, nestedCampaignEditor) })),
 	campaignFormBlock,
 ]);
+
+// Only the campaign body offers the form block
+const campaignsCollection: CollectionConfig = {
+	...Campaigns,
+	fields: withRichTextEditor(Campaigns.fields, campaignLexicalEditorConfig),
+};
 
 // The local Next.js server can run with the staging environment variables,
 // so the local origins must be trusted explicitly during development.
@@ -165,7 +183,7 @@ export default buildConfig({
 		user: 'users',
 	},
 
-	collections: [createCampaigns(campaignLexicalEditorConfig), Articles, CaseStudies, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports, Forms, FormRecipients, FormSubmissions],
+	collections: [campaignsCollection, Articles, CaseStudies, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports, Forms, FormRecipients, FormSubmissions],
 	csrf: [
 		getPublicVariable('server_url_backoffice').replace(/\/$/, ''),
 		`${getPublicVariable('server_url_backoffice').replace(/\/$/, '')}/admin`,

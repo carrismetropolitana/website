@@ -19,6 +19,8 @@ const MAX_LENGTHS: Record<CampaignFormField['type'], number> = {
 	textarea: 5000,
 };
 
+/* * */
+
 /**
  * Build the public version of a form, the only data sent to the frontend.
  * The recipient and the confirmation message stay on the server.
@@ -29,6 +31,7 @@ export function getCampaignFormDefinition(form: Form): CampaignFormDefinition {
 		fields: (form.fields ?? []).flatMap((field) => {
 			// An incomplete draft can contain rows that are not ready to render.
 			if (!field.id || !field.label || !field.type) return [];
+
 			return [{
 				id: field.id,
 				label: field.label,
@@ -50,6 +53,7 @@ export function getCampaignFormDefinition(form: Form): CampaignFormDefinition {
  */
 function isValidValue(field: CampaignFormField, value: string): boolean {
 	if (value.length > field.maxLength) return false;
+
 	switch (field.type) {
 		case 'email': return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 		case 'number': return /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) && Number.isFinite(Number(value));
@@ -66,8 +70,10 @@ function isValidValue(field: CampaignFormField, value: string): boolean {
  */
 export function validateCampaignFormAnswers(fields: CampaignFormField[], values: Record<string, unknown>) {
 	const fieldErrors: Record<string, string> = {};
+
 	const answers = fields.map((field) => {
 		const input = Object.hasOwn(values, field.id) ? values[field.id] : undefined;
+
 		if (field.type === 'checkbox') {
 			if (input !== undefined && typeof input !== 'boolean') fieldErrors[field.id] = 'Seleção inválida.';
 			else if (field.required && input !== true) fieldErrors[field.id] = 'Este campo é obrigatório.';
@@ -75,9 +81,11 @@ export function validateCampaignFormAnswers(fields: CampaignFormField[], values:
 		}
 
 		const value = typeof input === 'string' ? input.trim() : '';
+
 		if (input !== undefined && typeof input !== 'string') fieldErrors[field.id] = 'Valor inválido.';
 		else if (!value && field.required) fieldErrors[field.id] = 'Este campo é obrigatório.';
 		else if (value && !isValidValue(field, value)) fieldErrors[field.id] = 'Introduza um valor válido.';
+
 		return { label: field.label, value };
 	});
 

@@ -1,6 +1,6 @@
 /* * */
 
-import type { CollectionConfig, RichTextField } from 'payload';
+import type { CollectionConfig } from 'payload';
 
 import { featuredImageField } from '@/fields/featured-image';
 import { hasDefaultSurfaceField } from '@/fields/has-default-surface';
@@ -11,11 +11,7 @@ import { slugify } from '@/utils/slugify';
 
 /* * */
 
-/**
- * Campaigns collection.
- * The body editor is injected, so only campaigns offer the form block.
- */
-export const createCampaigns = (editor: RichTextField['editor']): CollectionConfig => ({
+export const Campaigns: CollectionConfig = {
 	access: {
 		create: ({ req: { user } }) => Boolean(user),
 		delete: ({ req: { user } }) => Boolean(user),
@@ -48,7 +44,6 @@ export const createCampaigns = (editor: RichTextField['editor']): CollectionConf
 		},
 
 		{
-			editor,
 			label: 'Corpo da Campanha',
 			name: 'body',
 			required: true,
@@ -101,4 +96,4 @@ export const createCampaigns = (editor: RichTextField['editor']): CollectionConf
 			},
 		},
 	},
-});
+};
