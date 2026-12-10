@@ -9,10 +9,13 @@ import sharp from 'sharp';
 
 /* * */
 
-import { createLexicalConfig, lexicalEditorConfig as nestedLexicalEditorConfig } from '@/configs/lexical-editor-config';
-import { Campaigns } from '@/schemas/Campaigns/collection';
+import { createLexicalConfig, createNestedLexicalEditorConfig, lexicalEditorConfig as nestedLexicalEditorConfig, withRichTextEditor } from '@/configs/lexical-editor-config';
+import { createCampaigns } from '@/schemas/Campaigns/collection';
 import { CaseStudies } from '@/schemas/CaseStudies/collection';
 import { ContentTypes } from '@/schemas/ContentTypes/collection';
+import { FormRecipients } from '@/schemas/FormRecipients/collection';
+import { Forms } from '@/schemas/Forms/collection';
+import { FormSubmissions } from '@/schemas/FormSubmissions/collection';
 import { KnowledgeBase } from '@/schemas/KnowledgeBase/collection';
 import { Media } from '@/schemas/Media/collection';
 import { News } from '@/schemas/News/collection';
@@ -102,6 +105,23 @@ const richTextBlocks: Block[] = [
 ];
 
 const mainLexicalEditorConfig = createLexicalConfig(richTextBlocks);
+const campaignFormBlock: Block = {
+	admin: { group: 'Formulários' },
+	fields: [{ label: 'Formulário', maxDepth: 0, name: 'form', relationTo: 'forms', required: true, type: 'relationship' }],
+	labels: { plural: 'Formulários', singular: 'Formulário' },
+	slug: 'campaign-form',
+};
+const nestedCampaignEditor = createNestedLexicalEditorConfig([campaignFormBlock]);
+const campaignLexicalEditorConfig = createLexicalConfig([
+	...richTextBlocks.map(block => ({ ...block, fields: withRichTextEditor(block.fields, nestedCampaignEditor) })),
+	campaignFormBlock,
+]);
+
+// The local Next.js server can run with the staging environment variables.
+const localBackofficePort = process.env.PORT ?? new URL(getPublicVariable('server_url_backoffice', 'development')).port;
+const localBackofficeOrigins = process.env.NODE_ENV === 'development'
+	? ['localhost', '127.0.0.1', '[::1]'].map(host => `http://${host}:${localBackofficePort}`)
+	: [];
 
 /* * */
 
@@ -116,13 +136,16 @@ export default buildConfig({
 		},
 		livePreview: {
 			collections: ['news', 'campaigns'],
-			url: ({ collectionConfig, data }) => {
+			url: ({ collectionConfig, data, req }) => {
 				if (!data?.id) return undefined;
-				const base = getPublicVariable('server_url_frontend');
-				const slug = collectionConfig?.slug as unknown as string | undefined;
-				return slug === 'campaigns'
-					? `${base}/campaigns/preview?id=${data.id}`
-					: `${base}/news/preview?id=${data.id}`;
+				const isCampaign = collectionConfig?.slug === 'campaigns';
+				const isLocalCampaignPreview = isCampaign && process.env.NODE_ENV === 'development';
+				const frontend = new URL(getPublicVariable('server_url_frontend', isLocalCampaignPreview ? 'development' : undefined));
+				if (isLocalCampaignPreview) {
+					const hostname = req.headers.get('host')?.replace(/:\d+$/, '');
+					if (hostname === '127.0.0.1' || hostname === '[::1]') frontend.hostname = hostname;
+				}
+				return `${frontend.origin}/${isCampaign ? 'campaigns' : 'news'}/preview?id=${data.id}`;
 			},
 		},
 		meta: {
@@ -132,10 +155,12 @@ export default buildConfig({
 		user: 'users',
 	},
 
-	collections: [Campaigns, Articles, CaseStudies, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports],
+	collections: [createCampaigns(campaignLexicalEditorConfig), Articles, CaseStudies, ContentTypes, Media, News, Topics, SpecialSeries, Partnerships, Users, KnowledgeBase, Notes, Projects, Faqs, FaqsNavegante, Videos, Interviews, Reports, Forms, FormRecipients, FormSubmissions],
 	csrf: [
 		getPublicVariable('server_url_backoffice').replace(/\/$/, ''),
 		`${getPublicVariable('server_url_backoffice').replace(/\/$/, '')}/admin`,
+		getPublicVariable('server_url_frontend').replace(/\/$/, ''),
+		...localBackofficeOrigins,
 	],
 
 	db: mongooseAdapter({ url: process.env.WEBSITEDB_URI ?? 'mongodb://placeholder:placeholder@placeholder:12345/placeholder' }),

@@ -292,6 +292,10 @@ const nextConfig: NextConfig = {
 	},
 	async rewrites() {
 		return [
+			...(process.env.NODE_ENV === 'development' ? [{
+				destination: `${getPublicVariable('server_url_backoffice', 'development')}/admin/public-api/campaigns/:campaignId/forms/:formId`,
+				source: '/campaigns/preview/:campaignId/forms/:formId',
+			}] : []),
 			{
 				destination: '/campaigns/:slug',
 				source: '/:slug',

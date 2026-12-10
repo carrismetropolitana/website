@@ -6,6 +6,7 @@ import type { PayloadLexicalLink } from '@/types/link.types';
 import type { ReactNode } from 'react';
 
 import { Accordion } from '@/components/payload/accordion';
+import { CampaignForm } from '@/components/payload/campaign-form';
 import { Card } from '@/components/payload/card';
 import { Gallery } from '@/components/payload/gallery';
 import { Links } from '@/components/payload/links';
@@ -39,6 +40,11 @@ export function renderBlock(node: LexicalNode, key: number | undefined, renderNo
 				? node.fields?.accordion.map(item => ({ content: item.content ?? '', id: item.id ?? '', title: item.title ?? '' }))
 				: [];
 			return items.length ? <Accordion key={key} items={items} /> : null;
+		}
+		case 'campaign-form': {
+			const form = node.fields?.form;
+			const formId = typeof form === 'string' ? form : form?.id;
+			return formId ? <CampaignForm key={`${key}-${formId}`} formId={formId} /> : null;
 		}
 		case 'card': return <Card key={key} borderColor={node.fields?.borderColor} cards={node.fields?.cards} primaryColor={node.fields?.primaryColor} textColor={node.fields?.textColor} titleColor={node.fields?.titleColor} />;
 		case 'gallery': return <Gallery key={key} fields={node.fields} />;

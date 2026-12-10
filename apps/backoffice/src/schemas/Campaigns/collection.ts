@@ -1,6 +1,6 @@
 /* * */
 
-import type { CollectionConfig } from 'payload';
+import type { CollectionConfig, RichTextField } from 'payload';
 
 import { featuredImageField } from '@/fields/featured-image';
 import { hasDefaultSurfaceField } from '@/fields/has-default-surface';
@@ -11,7 +11,7 @@ import { slugify } from '@/utils/slugify';
 
 /* * */
 
-export const Campaigns: CollectionConfig = {
+export const createCampaigns = (editor: RichTextField['editor']): CollectionConfig => ({
 	access: {
 		create: ({ req: { user } }) => Boolean(user),
 		delete: ({ req: { user } }) => Boolean(user),
@@ -44,6 +44,7 @@ export const Campaigns: CollectionConfig = {
 		},
 
 		{
+			editor,
 			label: 'Corpo da Campanha',
 			name: 'body',
 			required: true,
@@ -96,4 +97,4 @@ export const Campaigns: CollectionConfig = {
 			},
 		},
 	},
-};
+});
