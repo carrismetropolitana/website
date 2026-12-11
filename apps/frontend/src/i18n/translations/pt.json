@@ -1961,6 +1961,140 @@
 			}
 		}
 	},
+	"review-2026": {
+		"Review2026CardFooter": {
+			"share": {
+				"button": "Partilhar",
+				"copied": "Copiado!",
+				"copy_link": "Copiar link",
+				"message": "Partilhe este cartão nas suas redes sociais",
+				"share_text": "{title} - Carris Metropolitana 2026",
+				"title": "Partilhar"
+			}
+		},
+		"Review2026GroupAML": {
+			"heading": "área metropolitana de Lisboa",
+			"subheading": "Evolução da operação na área metropolitana de Lisboa em 2026"
+		},
+		"Review2026GroupArea": {
+			"heading": "Áreas",
+			"subheading": "Áreas de atuação da Carris Metropolitana"
+		},
+		"Review2026GroupMunicipality": {
+			"filter": {
+				"all": "Todas",
+				"area1": "Área 1",
+				"area2": "Área 2",
+				"area3": "Área 3",
+				"area4": "Área 4",
+				"placeholder": "Filtrar por área",
+				"search": {
+					"placeholder": "Pesquisar por município"
+				}
+			},
+			"heading": "Municípios",
+			"subheading": "Evolução da operação por município em 2026"
+		},
+		"Review2026GroupTerminal": {
+			"heading": "Terminais",
+			"subheading": "Evolução da operação nos terminais em 2026"
+		},
+		"Review2026Intro": {
+			"alt": "Retrospectiva 2026"
+		},
+		"Review2026Page": {
+			"heading": "Retrospectiva 2026"
+		},
+		"cards": {
+			"aml": {
+				"aml": {
+					"description": "Em 2026, fomos 13,3% maiores que no ano passado!",
+					"title": "área metropolitana de Lisboa"
+				},
+				"curiosities": {
+					"description": "",
+					"title": "curiosidades"
+				},
+				"records": {
+					"description": "",
+					"title": "Recordes"
+				}
+			},
+			"areas": {
+				"area_1": {
+					"description": "",
+					"title": "área 1"
+				},
+				"area_2": {
+					"description": "",
+					"title": "área 2"
+				},
+				"area_3": {
+					"description": "",
+					"title": "área 3"
+				},
+				"area_4": {
+					"description": "",
+					"title": "área 4"
+				}
+			},
+			"common": {
+				"descriptions": {
+					"growth_percentage": "percentagem de crescimento face a 2025",
+					"pax_lisbon": "total de passageiros transportados para Lisboa",
+					"pax_over_tagus": "total de passageiros transportados sobre o Tejo",
+					"pax_total": "total de passageiros transportados",
+					"record_holiday": "recorde de passageiros transportados num domingo / feriado ({date})",
+					"record_saturday": "recorde de passageiros transportados num sábado ({date})",
+					"record_weekday": "recorde de passageiros transportados num dia útil ({date})",
+					"total_km": "total de quilómetros percorridos",
+					"total_trips": "total de viagens realizadas"
+				},
+				"groups": {
+					"aml": "área metropolitana de Lisboa",
+					"areas": "por áreas",
+					"municipalities": "por município",
+					"terminals": "por terminal"
+				},
+				"section_titles": {
+					"records": "Recordes",
+					"top_lines": "top 3 linhas"
+				}
+			},
+			"municipalities": {
+				"alcochete": "Alcochete",
+				"almada": "Almada",
+				"amadora": "Amadora",
+				"barreiro": "Barreiro",
+				"cascais": "Cascais",
+				"lisboa": "Lisboa",
+				"loures": "Loures",
+				"mafra": "Mafra",
+				"moita": "Moita",
+				"montijo": "Montijo",
+				"odivelas": "Odivelas",
+				"oeiras": "Oeiras",
+				"palmela": "Palmela",
+				"seixal": "Seixal",
+				"sesimbra": "Sesimbra",
+				"setubal": "Setúbal",
+				"sintra": "Sintra",
+				"vila_franca_de_xira": "Vila Franca de Xira"
+			},
+			"terminals": {
+				"agualva_cacem": "Agualva-Cacém (Estação)",
+				"amadora": "Amadora (Estação)",
+				"cacilhas": "Cacilhas (Cais Fluvial)",
+				"campo_grande": "Campo Grande (Metro)",
+				"fogueteiro": "Fogueteiro (Estação)",
+				"gare_oriente": "Gare do Oriente (Estação)",
+				"odivelas": "Odivelas (Metro)",
+				"pontinha": "Pontinha (Metro)",
+				"portela_sintra": "Portela de Sintra (Estação)",
+				"pragal": "Pragal (Estação)"
+			}
+		}
+	},
 	"schedule": {
 		"hours": "Hora",
 		"minutes": "Min.",
