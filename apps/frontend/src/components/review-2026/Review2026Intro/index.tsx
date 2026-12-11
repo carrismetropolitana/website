@@ -15,7 +15,7 @@ export function Review2026Intro() {
 
 	return (
 		<Surface forceOverflow>
-			<Image alt={t('alt')} className={styles.image} src="/assets/review-2026/banner_mobile.png" />
+			<Image alt={t('alt')} className={styles.image} src="/assets/review-2026/banner_record_2026.png" />
 		</Surface>
 	);
 }
