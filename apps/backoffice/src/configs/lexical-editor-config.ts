@@ -1,6 +1,6 @@
 /* * */
 
-import type { Block, Field } from 'payload';
+import type { Block, Field, RichTextField } from 'payload';
 
 import { galleryFields } from '@/fields/gallery';
 import { linkFields } from '@/fields/link';
@@ -248,89 +248,93 @@ const SAFE_NESTED_BLOCKS: Block[] = [
 	},
 ];
 
-let nestedRichTextEditorSafeBlocks = lexicalEditor({
-	features: ({ defaultFeatures }) => ([
-		...createLexicalFeaturesNoBlocks()({ defaultFeatures }),
-		BlocksFeature({ blocks: SAFE_NESTED_BLOCKS }),
-	]),
-});
+// Layout blocks with their own rich text columns
+const COLUMN_LAYOUT_SLUGS = ['three-columns-text', 'two-columns-text', 'two-columns-text-image'];
 
-const RECURSIVE_LAYOUT_SLUGS = ['three-columns-text', 'two-columns-text', 'two-columns-text-image'] as const;
-
-const COLUMN_SAFE_BLOCKS: Block[] = SAFE_NESTED_BLOCKS.filter(block => !RECURSIVE_LAYOUT_SLUGS.includes(block.slug as (typeof RECURSIVE_LAYOUT_SLUGS)[number]));
-
-const nestedRichTextEditorColumnsSafeBlocks = lexicalEditor({
-	features: ({ defaultFeatures }) => ([
-		...createLexicalFeaturesNoBlocks()({ defaultFeatures }),
-		BlocksFeature({ blocks: COLUMN_SAFE_BLOCKS }),
-	]),
-});
-
-function withSafeColumnEditor(block: Block): Block {
-	if (block.slug !== 'three-columns-text' && block.slug !== 'two-columns-text' && block.slug !== 'two-columns-text-image') return block;
-
-	return {
-		...block,
-		fields: (block.fields as Field[]).map((f) => {
-			if (!f || typeof f !== 'object') return f;
-			if ((f as Field).type !== 'richText') return f;
-			return {
-				...f,
-				editor: nestedRichTextEditorColumnsSafeBlocks,
-			};
-		}) as Field[],
-	};
+/**
+ * Replace the editor of every rich text field, including nested ones.
+ */
+export function withRichTextEditor(fields: Field[], editor: RichTextField['editor']): Field[] {
+	return fields.map((field) => {
+		if (field.type === 'richText') return { ...field, editor };
+		if ('fields' in field) return { ...field, fields: withRichTextEditor(field.fields, editor) };
+		return field;
+	});
 }
 
-nestedRichTextEditorSafeBlocks = lexicalEditor({
-	features: ({ defaultFeatures }) => ([
-		...createLexicalFeaturesNoBlocks()({ defaultFeatures }),
-		BlocksFeature({ blocks: SAFE_NESTED_BLOCKS.map(withSafeColumnEditor) }),
-	]),
-});
+/**
+ * Create the editor used inside blocks, with optional extra blocks available at every level.
+ */
+export function createNestedLexicalEditorConfig(additionalBlocks: readonly Block[] = []) {
+	//
 
-const FULL_NESTED_BLOCKS: Block[] = [
-	...SAFE_NESTED_BLOCKS.map(withSafeColumnEditor),
-	{
-		fields: [
-			{
-				admin: {
-					initCollapsed: false,
+	//
+	// A. Setup the editor factory
+
+	const createEditor = (blocks: Block[]) => lexicalEditor({
+		features: ({ defaultFeatures }) => ([
+			...createLexicalFeaturesNoBlocks()({ defaultFeatures }),
+			BlocksFeature({ blocks: [...blocks, ...additionalBlocks] }),
+		]),
+	});
+
+	//
+	// B. Columns cannot hold other column layouts, to avoid endless recursion
+
+	const columnEditor = createEditor(SAFE_NESTED_BLOCKS.filter(block => !COLUMN_LAYOUT_SLUGS.includes(block.slug)));
+	const safeBlocks = SAFE_NESTED_BLOCKS.map(block => COLUMN_LAYOUT_SLUGS.includes(block.slug)
+		? { ...block, fields: withRichTextEditor(block.fields, columnEditor) }
+		: block);
+	const safeEditor = createEditor(safeBlocks);
+
+	//
+	// C. Add the blocks that can hold other blocks
+
+	return createEditor([
+		...safeBlocks,
+		{
+			fields: [
+				{
+					admin: {
+						initCollapsed: false,
+					},
+					defaultValue: [],
+					fields: [
+						{
+							label: 'Título',
+							name: 'title',
+							required: true,
+							type: 'text',
+						},
+						{
+							editor: safeEditor,
+							label: 'Conteúdo',
+							name: 'content',
+							required: true,
+							type: 'richText',
+						},
+					],
+					label: 'Accordion',
+					name: 'accordion',
+					type: 'array',
 				},
-				defaultValue: [],
-				fields: [
-					{
-						label: 'Título',
-						name: 'title',
-						required: true,
-						type: 'text',
-					},
-					{
-						editor: nestedRichTextEditorSafeBlocks,
-						label: 'Conteúdo',
-						name: 'content',
-						required: true,
-						type: 'richText',
-					},
-				],
-				label: 'Accordion',
-				name: 'accordion',
-				type: 'array',
-			},
-		] as Field[],
-		slug: 'accordion',
-	},
-	{
-		admin: { group: 'Layout' },
-		fields: createSectionFields(nestedRichTextEditorSafeBlocks),
-		slug: 'section',
-	},
-	{
-		admin: { group: 'Layout' },
-		fields: createSurfaceFields(nestedRichTextEditorSafeBlocks),
-		slug: 'surface',
-	},
-];
+			],
+			slug: 'accordion',
+		},
+		{
+			admin: { group: 'Layout' },
+			fields: createSectionFields(safeEditor),
+			slug: 'section',
+		},
+		{
+			admin: { group: 'Layout' },
+			fields: createSurfaceFields(safeEditor),
+			slug: 'surface',
+		},
+	]);
+
+	//
+}
 
 export function createLexicalConfig(blocks: readonly Block[]) {
 	return lexicalEditor({
@@ -338,11 +342,6 @@ export function createLexicalConfig(blocks: readonly Block[]) {
 	});
 }
 
-export const lexicalEditorConfig = lexicalEditor({
-	features: ({ defaultFeatures }) => ([
-		...createLexicalFeaturesNoBlocks()({ defaultFeatures }),
-		BlocksFeature({ blocks: FULL_NESTED_BLOCKS }),
-	]),
-});
+export const lexicalEditorConfig = createNestedLexicalEditorConfig();
 
 export const lexicalEditorConfigColumn = lexicalEditorConfig;

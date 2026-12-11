@@ -46,6 +46,7 @@ export interface LexicalNode {
 			value?: { slug?: string }
 		}
 		forceOverflow?: boolean
+		form?: string | { id?: string }
 		fullHeight?: boolean
 		hasBackgroundImage?: boolean
 		height?: number
