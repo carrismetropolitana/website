@@ -6,7 +6,7 @@ import path from 'node:path';
 /* * */
 
 export function OpenGraphReview2026Default() {
-	const imagePath = path.join(process.cwd(), 'public/assets/review-2026/CampanhaDados_BannerWeb.png');
+	const imagePath = path.join(process.cwd(), 'public/assets/review-2026/banner_record_2026.png');
 	const imageBuffer = fs.readFileSync(imagePath);
 	const imageData = imageBuffer.toString('base64');
 	return (
