@@ -175,8 +175,6 @@ export default buildConfig({
 	csrf: [
 		getPublicVariable('server_url_backoffice').replace(/\/$/, ''),
 		`${getPublicVariable('server_url_backoffice').replace(/\/$/, '')}/admin`,
-		// The campaign preview loads draft forms with the admin session cookie
-		getPublicVariable('server_url_frontend').replace(/\/$/, ''),
 	],
 
 	db: mongooseAdapter({ url: process.env.WEBSITEDB_URI ?? 'mongodb://placeholder:placeholder@placeholder:12345/placeholder' }),

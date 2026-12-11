@@ -66,6 +66,22 @@ function formHeaders(): HeadersInit {
 	};
 }
 
+/**
+ * The campaign preview runs on the frontend and sends the admin session cookie.
+ * The frontend is not in Payload's csrf allowlist, so only this route accepts the
+ * cookie from it: requests from the frontend origin are authenticated as if they
+ * came from the backoffice. Any other origin is left for Payload to check.
+ */
+function getPreviewAuthHeaders(requestHeaders: Headers): Headers {
+	const frontendOrigin = getPublicVariable('server_url_frontend').replace(/\/$/, '');
+
+	if (requestHeaders.get('origin') !== frontendOrigin) return requestHeaders;
+
+	const headers = new Headers(requestHeaders);
+	headers.set('origin', getPublicVariable('server_url_backoffice').replace(/\/$/, ''));
+	return headers;
+}
+
 function respond(data: CampaignFormDefinition | CampaignFormResult, status = 200) {
 	return Response.json(data, { headers: formHeaders(), status });
 }
@@ -158,7 +174,7 @@ export async function GET(request: Request, { params }: RouteContext) {
 	// C. Preview: serve the draft form to authenticated users only
 
 	if (preview) {
-		const { user } = await payload.auth({ headers: request.headers });
+		const { user } = await payload.auth({ headers: getPreviewAuthHeaders(request.headers) });
 
 		if (!user) {
 			return respond({ error: NOT_FOUND }, 404);
