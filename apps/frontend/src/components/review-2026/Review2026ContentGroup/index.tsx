@@ -9,6 +9,8 @@ import Review2026ContentItemLine from '../Review2026ContentItemLine';
 /* * */
 
 export function Review2026ContentGroup({ data }: { data: Review2026CardSchemaContentGroup }) {
+	if (!data.items.length) return null;
+
 	return (
 		<div className={styles.container}>
 			{data.title && <p className={styles.title}>{data.title}</p>}

@@ -1,5 +1,7 @@
 /* * */
 
+// TODO: preencher com os dados reais de 2026 (valores, datas dos recordes, descrições e top 3 linhas).
+
 import * as Icons from './icons';
 
 /* * */
@@ -138,10 +140,10 @@ export const amlData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '11.5%' },
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '194 Milhões' },
-					{ badge: 'KMS_TOTAL', description: 'total de quilómetros percorridos', type: 'badge', value: '90 Milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '5,8 Milhões' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'KMS_TOTAL', description: 'total de quilómetros percorridos', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -169,13 +171,13 @@ export const amlData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (15 de outubro)', type: 'badge', value: '763 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (31 de maio)', type: 'badge', value: '340,5 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (15 de agosto)', type: 'badge', value: '310,3 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
 				],
 			},
 		],
-		description: 'Em 2026, quebrámos 16 vezes o recorde de passageiros transportados num dia útil!',
+		description: '',
 		title: 'Recordes',
 	},
 
@@ -199,8 +201,8 @@ export const amlData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados para Lisboa', type: 'badge', value: '69,8 milhões' },
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados sobre o Tejo', type: 'badge', value: '12,2 milhões' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados para Lisboa', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados sobre o Tejo', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -219,21 +221,21 @@ export const areaData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '11.9%' },
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '66,1 Milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '1,9 Milhões' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (8 de outubro)', type: 'badge', value: '258,4 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (31 de maio)', type: 'badge', value: '117,3 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (19 de junho)', type: 'badge', value: '101,3 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
 				],
 				title: 'Recordes',
 			},
 		],
-		description: 'Em 2026, na área 1, quebrámos 12 vezes o recorde de passageiros transportados num dia útil!',
+		description: '',
 		subtitle: '(Amadora, Cascais, Lisboa, Oeiras, Sintra)',
 		title: 'área 1',
 	},
@@ -244,21 +246,21 @@ export const areaData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '8.8%' },
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '63,4 Milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '1,6 Milhões' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (15 de outubro)', type: 'badge', value: '254,8 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (11 de outubro)', type: 'badge', value: '108,4 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (15 de agosto)', type: 'badge', value: '92,6 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
 				],
 				title: 'Recordes',
 			},
 		],
-		description: 'Em 2026, na área 2, quebrámos 12 vezes o recorde de passageiros transportados num dia útil!',
+		description: '',
 		subtitle: '(Loures, Mafra, Odivelas, Vila Franca de Xira)',
 		title: 'área 2',
 	},
@@ -269,21 +271,21 @@ export const areaData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '11.6%' },
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '41,7 Milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '1,3 Milhões' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (30 de setembro)', type: 'badge', value: '162,5 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (31 de maio)', type: 'badge', value: '81,1 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (15 de agosto)', type: 'badge', value: '74,2 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
 				],
 				title: 'Recordes',
 			},
 		],
-		description: 'Em 2026, na área 3, quebrámos 11 vezes o recorde de passageiros transportados num dia útil!',
+		description: '',
 		subtitle: '(Almada, Seixal, Sesimbra)',
 		title: 'área 3',
 	},
@@ -294,21 +296,21 @@ export const areaData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '17.9%' },
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '22,6 Milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '815,3 mil' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (10 de outubro)', type: 'badge', value: '91,6 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (9 de agosto)', type: 'badge', value: '44,3 mil' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (15 de agosto)', type: 'badge', value: '42,2 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
 				],
 				title: 'Recordes',
 			},
 		],
-		description: 'Em 2026, na área 4, quebrámos 15 vezes o recorde de passageiros transportados num dia útil!',
+		description: '',
 		subtitle: '(Alcochete, Barreiro, Moita, Montijo, Palmela, Setúbal)',
 		title: 'área 4',
 	},
@@ -325,16 +327,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '15,5 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '835,6 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '10,6%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 1715, type: 'lines' },
-					{ line_id: 1721, type: 'lines' },
-					{ line_id: 1709, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -350,16 +350,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '2,8 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '308 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '19,3%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 1601, type: 'lines' },
-					{ line_id: 1625, type: 'lines' },
-					{ line_id: 1622, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -375,16 +373,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '20,4 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '1,8 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '10,1%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 1715, type: 'lines' },
-					{ line_id: 2711, type: 'lines' },
-					{ line_id: 2790, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -400,16 +396,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '12,7 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '778,2 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '10%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 1715, type: 'lines' },
-					{ line_id: 1601, type: 'lines' },
-					{ line_id: 1502, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -425,16 +419,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '30,4 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '1,4 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '13,3%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 1715, type: 'lines' },
-					{ line_id: 1721, type: 'lines' },
-					{ line_id: 1709, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -450,16 +442,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '23,5 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '1 Milhão' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '7,3%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 2711, type: 'lines' },
-					{ line_id: 2790, type: 'lines' },
-					{ line_id: 2730, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -475,16 +465,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '3,1 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '207,1 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '9,4%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 2750, type: 'lines' },
-					{ line_id: 2740, type: 'lines' },
-					{ line_id: 2754, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -500,16 +488,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '16,3 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '756,3 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '7,8%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 2769, type: 'lines' },
-					{ line_id: 1709, type: 'lines' },
-					{ line_id: 2772, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -525,16 +511,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '9 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '373,6 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '14,1%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 2790, type: 'lines' },
-					{ line_id: 2303, type: 'lines' },
-					{ line_id: 2704, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -550,16 +534,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '19,5 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '976,1 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '11,4%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 3508, type: 'lines' },
-					{ line_id: 3022, type: 'lines' },
-					{ line_id: 3013, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -575,16 +557,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '17,3 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '776,9 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '12,3%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 3508, type: 'lines' },
-					{ line_id: 3512, type: 'lines' },
-					{ line_id: 3620, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -600,16 +580,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '2,7 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '212,9 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '7,5%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 3620, type: 'lines' },
-					{ line_id: 3536, type: 'lines' },
-					{ line_id: 3721, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -625,16 +603,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '1,3 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '153,2 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '8,8%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 4600, type: 'lines' },
-					{ line_id: 4512, type: 'lines' },
-					{ line_id: 4705, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -650,16 +626,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '1,6 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '173,1 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '13,8%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 4600, type: 'lines' },
-					{ line_id: 3620, type: 'lines' },
-					{ line_id: 4602, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -675,16 +649,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '3,2 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '150,6 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '23,4%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 4600, type: 'lines' },
-					{ line_id: 4701, type: 'lines' },
-					{ line_id: 4602, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -700,16 +672,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '3,3 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '227,7 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '17,4%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 4600, type: 'lines' },
-					{ line_id: 4701, type: 'lines' },
-					{ line_id: 4512, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -725,16 +695,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '1,8 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '200 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '26,2%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 4512, type: 'lines' },
-					{ line_id: 4562, type: 'lines' },
-					{ line_id: 4710, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -750,16 +718,14 @@ export const municipalityData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '8,4 milhões' },
-					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '474,2 mil' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '15,5%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'TRIPS_TOTAL', description: 'total de viagens realizadas', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 			{
 				items: [
-					{ line_id: 4512, type: 'lines' },
-					{ line_id: 4720, type: 'lines' },
-					{ line_id: 4426, type: 'lines' },
+					// TODO: top 3 linhas de 2026
 				],
 				title: 'top 3 linhas',
 			},
@@ -779,8 +745,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '2,6 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '35,9%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -794,8 +760,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '1,8 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '26,5%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -809,8 +775,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '5,1 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '23,1%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -824,8 +790,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '1,8 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '19,7%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -839,8 +805,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '2 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '16%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -854,8 +820,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '1,2 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '11,2%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -869,8 +835,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '4,5 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '10%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -884,8 +850,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '1,5 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '9,3%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -899,8 +865,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '2,5 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '6,7%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
@@ -914,8 +880,8 @@ export const terminalsData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '2 Milhões' },
-					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '6,9%' },
+					{ badge: 'PAX_TOTAL', description: 'total de passageiros transportados', type: 'badge', value: '—' },
+					{ badge: 'GROWTH', description: 'percentagem de crescimento face a 2025', type: 'badge', value: '—' },
 				],
 			},
 		],
