@@ -171,13 +171,13 @@ export const amlData: Review2026CardSchema[] = [
 		content: [
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (21 de outubro)', type: 'badge', value: '805,5 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (31 de outubro)', type: 'badge', value: '363,9 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (10 de junho)', type: 'badge', value: '317,9 mil' },
 				],
 			},
 		],
-		description: '',
+		description: 'Em 2026, quebrámos 12 vezes o recorde de passageiros transportados num dia útil, 4 vezes ao sábado e 2 vezes ao domingo / feriado!',
 		title: 'Recordes',
 	},
 
@@ -228,9 +228,9 @@ export const areaData: Review2026CardSchema[] = [
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (15 de outubro)', type: 'badge', value: '269,3 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (12 de setembro)', type: 'badge', value: '124,8 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (10 de junho)', type: 'badge', value: '108,5 mil' },
 				],
 				title: 'Recordes',
 			},
@@ -253,9 +253,9 @@ export const areaData: Review2026CardSchema[] = [
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (8 de outubro)', type: 'badge', value: '261,5 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (31 de outubro)', type: 'badge', value: '114,4 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (25 de abril)', type: 'badge', value: '98,9 mil' },
 				],
 				title: 'Recordes',
 			},
@@ -278,9 +278,9 @@ export const areaData: Review2026CardSchema[] = [
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (21 de outubro)', type: 'badge', value: '184,4 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (12 de setembro)', type: 'badge', value: '82,9 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' }, // TODO: confirmar — o CSV indica 74.271 a 15 de agosto de 2025 (recorde de 2025, não de 2026?)
 				],
 				title: 'Recordes',
 			},
@@ -303,9 +303,9 @@ export const areaData: Review2026CardSchema[] = [
 			},
 			{
 				items: [
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado', type: 'badge', value: '—' },
-					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado', type: 'badge', value: '—' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num dia útil (29 de outubro)', type: 'badge', value: '98,5 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num sábado (8 de agosto)', type: 'badge', value: '47,6 mil' },
+					{ badge: 'PAX_TOTAL', description: 'recorde de passageiros transportados num domingo / feriado (15 de agosto)', type: 'badge', value: '43,2 mil' },
 				],
 				title: 'Recordes',
 			},
