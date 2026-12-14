@@ -5,9 +5,11 @@ import type { CampaignFormDefinition, CampaignFormField, CampaignFormResult } fr
 import type { SubmitEvent } from 'react';
 
 import { getPublicVariable } from '@carrismetropolitana/website-shared-settings';
-import { Alert, Button, Checkbox, NativeSelect, Stack, Text, Textarea, TextInput, Title } from '@mantine/core';
+import { Alert, Button, Checkbox, NativeSelect, Text, Textarea, TextInput } from '@mantine/core';
 import { createContext, useContext, useState } from 'react';
 import useSWR from 'swr';
+
+import styles from './styles.module.css';
 
 /* * */
 
@@ -30,6 +32,11 @@ interface FormInputProps {
 const SUBMISSION_ERROR = 'Não foi possível enviar a resposta. Tente novamente.';
 
 /**
+ * Field types that always take the full row of the form.
+ */
+const FULL_WIDTH_TYPES: CampaignFormField['type'][] = ['checkbox', 'textarea'];
+
+/**
  * Campaign that the form belongs to, provided by the campaign page.
  */
 export const CampaignFormContext = createContext<CampaignFormContextState | null>(null);
@@ -40,7 +47,7 @@ export const CampaignFormContext = createContext<CampaignFormContextState | null
  * Render the input that matches the field type.
  */
 function FormInput({ error, field }: FormInputProps) {
-	const props = { error, label: field.label, name: field.id, required: field.required };
+	const props = { error, label: field.label, name: field.id, required: field.required, size: 'md' };
 
 	switch (field.type) {
 		case 'checkbox': return <Checkbox {...props} />;
@@ -49,6 +56,32 @@ function FormInput({ error, field }: FormInputProps) {
 		case 'textarea': return <Textarea {...props} maxLength={field.maxLength} rows={4} />;
 		default: return <TextInput {...props} maxLength={field.maxLength} type={field.type} />;
 	}
+}
+
+/**
+ * Find the fields that take the full row of the form. Short fields share a row
+ * in pairs, in display order, and a short field left without a pair takes the full row.
+ */
+function getFullWidthFields(fields: CampaignFormField[]) {
+	const result = new Set<string>();
+	let isPairOpen = false;
+
+	fields.forEach((field, index) => {
+		if (FULL_WIDTH_TYPES.includes(field.type)) {
+			result.add(field.id);
+			isPairOpen = false;
+		}
+		else if (isPairOpen) {
+			isPairOpen = false;
+		}
+		else {
+			const next = fields[index + 1];
+			if (!next || FULL_WIDTH_TYPES.includes(next.type)) result.add(field.id);
+			else isPairOpen = true;
+		}
+	});
+
+	return result;
 }
 
 /* * */
@@ -124,7 +157,12 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 	// E. Render components
 
 	if (result.message) {
-		return <Alert color="green" role="status" variant="light">{result.message}</Alert>;
+		return (
+			<section className={styles.container}>
+				{form && <h2 className={styles.title}>{form.title}</h2>}
+				<Alert color="green" role="status" variant="light">{result.message}</Alert>
+			</section>
+		);
 	}
 
 	if (!form) {
@@ -135,33 +173,35 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 		return null;
 	}
 
+	const fullWidthFields = getFullWidthFields(form.fields);
+
 	return (
-		<Stack gap="md">
-			<Title order={2}>{form.title}</Title>
+		<section className={styles.container}>
+			<h2 className={styles.title}>{form.title}</h2>
 			{form.closed && <Text>Este formulário está encerrado.</Text>}
 			{(!form.closed || preview) && (
-				<form onSubmit={handleSubmit}>
-					<Stack gap="md">
-						{form.fields.map(field => (
+				<form className={styles.form} onSubmit={handleSubmit}>
+					{form.fields.map(field => (
+						<div key={field.id} className={styles.field} data-full-width={fullWidthFields.has(field.id)}>
 							<FormInput
-								key={field.id}
 								error={result.fieldErrors?.[field.id]}
 								field={field}
 							/>
-						))}
-						{result.error && <Alert color="red" role="alert" variant="light">{result.error}</Alert>}
-						<Button
-							disabled={preview}
-							loading={isSubmitting}
-							style={{ alignSelf: 'flex-start' }}
-							type="submit"
-						>
-							Enviar
-						</Button>
-					</Stack>
+						</div>
+					))}
+					{result.error && <Alert className={styles.field} color="red" role="alert" variant="light" data-full-width>{result.error}</Alert>}
+					<Button
+						className={styles.button}
+						disabled={preview}
+						loading={isSubmitting}
+						size="compact-lg"
+						type="submit"
+					>
+						Enviar
+					</Button>
 				</form>
 			)}
-		</Stack>
+		</section>
 	);
 
 	//
