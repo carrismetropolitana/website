@@ -196,6 +196,7 @@ export function CampaignForm({ formId }: CampaignFormProps) {
 						loading={isSubmitting}
 						size="compact-lg"
 						type="submit"
+						variant="primary"
 					>
 						Enviar
 					</Button>

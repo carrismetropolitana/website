@@ -66,17 +66,11 @@
 /* BUTTON */
 
 .button {
-	--button-bg: var(--color-brand);
-	--button-hover: var(--color-brand);
-	--button-color: black;
-
 	grid-column: 1 / -1;
 	justify-self: start;
 	width: 178px;
 	padding: 0.75rem 1.25rem;
 	border-radius: 999px;
-	font-size: 22px;
-	font-weight: 600;
 
 	@media screen and (max-width: 39.9375rem) {
 		justify-self: stretch;
