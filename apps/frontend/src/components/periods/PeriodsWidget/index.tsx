@@ -49,23 +49,20 @@ export function PeriodsWidget() {
 			const operationalDate = getOperationalDate();
 			// For each period, check if it contains the date for today
 			const filteredPeriods = periodsData.map((period) => {
-				// The school period starts on 4 January 2027, one day later than the API reports.
-				const isSchoolPeriod = period.id === '1';
 				// Filter valid pairs with 'end' dates before the current date
 				const validPairsFiltered = period.valid_ranges?.filter((validPair) => {
 					return Number(validPair.end) >= Number(operationalDate);
 				});
 				// Format the valid pairs into the display format
 				const validPairsFormatted = validPairsFiltered.map((validPair) => {
-					const start = isSchoolPeriod && validPair.start === '20270103' ? '20270104' : validPair.start;
-					const fromDateFormatted = DateTime.fromFormat(start, 'yyyyMMdd', { zone: 'Europe/Lisbon' }).set({ hour: 10 }).toJSDate();
+					const fromDateFormatted = DateTime.fromFormat(validPair.start, 'yyyyMMdd', { zone: 'Europe/Lisbon' }).set({ hour: 10 }).toJSDate();
 					const untilDateFormatted = DateTime.fromFormat(validPair.end, 'yyyyMMdd', { zone: 'Europe/Lisbon' }).set({ hour: 10 }).toJSDate();
 					return { from: fromDateFormatted, until: untilDateFormatted };
 				});
 				// Return the formatted period data
 				return {
 					id: period.id,
-					isActive: period.valid_on.includes(operationalDate) && !(isSchoolPeriod && operationalDate === '20270103'),
+					isActive: period.valid_on.includes(operationalDate) ? true : false,
 					name: period.name,
 					validPairs: validPairsFormatted,
 				};
