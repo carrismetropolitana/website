@@ -30,6 +30,6 @@ export function CampaignDetailPreview({ initialData }: CampaignDetailPreviewProp
 	}
 
 	return (
-		<CampaignDetailContent data={campaignData} />
+		<CampaignDetailContent data={campaignData} preview />
 	);
 }
