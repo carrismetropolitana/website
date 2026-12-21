@@ -1,0 +1,93 @@
+/* * */
+/* CONTAINER */
+
+.container {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: 100%;
+	padding: var(--size-spacing-30) var(--size-spacing-20);
+	border: 1px solid var(--color-system-border-200);
+	background-color: var(--color-system-background-100);
+}
+
+/* * */
+/* TITLE */
+
+.title {
+	margin: 0;
+	font-size: var(--font-size-heading);
+	font-weight: var(--font-weight-heading);
+	overflow-wrap: anywhere;
+}
+
+/* * */
+/* FORM */
+
+.form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 36px;
+	align-items: start;
+	width: 100%;
+}
+
+/* * */
+/* FIELD */
+
+.field {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.field[data-full-width="true"] {
+	grid-column: 1 / -1;
+}
+
+.field label {
+	font-size: 16px;
+	font-weight: var(--font-weight-semibold);
+}
+
+/* Ensure consistent input backgrounds in light and dark mode */
+.field input:not([type="checkbox"]),
+.field select,
+.field textarea {
+	background-color: var(--mantine-color-default);
+}
+
+.field textarea {
+	min-height: 162px;
+}
+
+/* * */
+/* BUTTON */
+
+.button {
+	grid-column: 1 / -1;
+	justify-self: start;
+	width: 178px;
+	padding: 12px var(--size-spacing-20);
+	border-radius: 999px;
+}
+
+/* * */
+/* MEDIA QUERIES */
+
+@media (width > 650px) {
+	.container {
+		border-radius: var(--border-radius-lg);
+	}
+}
+
+@media (width <= 650px) {
+	.form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.button {
+		justify-self: stretch;
+		width: 100%;
+		height: 56px;
+	}
+}

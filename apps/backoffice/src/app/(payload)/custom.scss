@@ -1175,10 +1175,16 @@ textarea:focus,
 	overflow: hidden;
 }
 
-/* Keep open select menus from being clipped inside the form editors */
-.form-fields .collapsible:has(.rs__menu),
-.LexicalEditorTheme__block-campaign-form .collapsible:has(.rs__menu),
-:is(.collapsible, .document-fields__main, .editor-container):has(.LexicalEditorTheme__block-campaign-form .rs__menu) {
+/* React Select and Lexical render menus inside the field. Only relax clipping while a menu is open. */
+:is(
+	.collapsible,
+	.document-fields__main,
+	.document-fields__sidebar,
+	.document-sidebar,
+	.editor-container,
+	.lexical-rich-text-field,
+	.list-controls
+):has(.rs__menu, .slash-menu-popup, .mention-typeahead, .inline-toolbar-popup) {
 	overflow: visible;
 }
 
