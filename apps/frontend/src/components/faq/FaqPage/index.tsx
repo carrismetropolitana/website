@@ -12,6 +12,7 @@ import { useFaqsContext } from '@/contexts/Faqs.context';
 import { Button } from '@mantine/core';
 import { IconPhoneCheck } from '@tabler/icons-react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 
 /* * */
 
@@ -32,7 +33,7 @@ export function FaqPage() {
 		<>
 			<Surface>
 				<Section heading={t('heading')} subheading={t('subheading')} withPadding>
-					<Button leftSection={<IconPhoneCheck size={18} />}>{t('contacts')}</Button>
+					<Button component={Link} href="/contacts" leftSection={<IconPhoneCheck size={18} />}>{t('contacts')}</Button>
 				</Section>
 			</Surface>
 			<FaqList data={faqGroups} />
