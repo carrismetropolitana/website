@@ -12,7 +12,7 @@ import styles from './styles.module.css';
 
 const municipalDiscounts = [
 	{
-		description: 'O Passe navegante® Municipal de Setúbal, válido para as deslocações nos transportes públicos coletivos de passageiros no município, tem um desconto de dez euros, concedido pela Câmara Municipal.',
+		description: 'O Passe navegante® Municipal de Setúbal, válido para as deslocações nos transportes públicos coletivos de passageiros no município, tem um desconto de quinze euros, concedido pela Câmara Municipal.',
 		icon: '/assets/brands/municipalities/setubal.jpg',
 		id: 'setubal-001',
 		name: 'Câmara Municipal de Setúbal',
